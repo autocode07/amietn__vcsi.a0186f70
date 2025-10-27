@@ -1295,9 +1295,9 @@ def main():
             # check if the given config file exists
             # abort if not, because the user wants to use a specific file and not the default config
             if os.path.exists(preargs.configfile):
-                Config.load_configuration(preargs.configfile)
-            else:
                 error_exit("Could find config file")
+            else:
+                Config.load_configuration(preargs.configfile)
         else:
             # check if the config file exists and load it
             if os.path.exists(DEFAULT_CONFIG_FILE):
