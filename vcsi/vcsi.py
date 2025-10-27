@@ -286,25 +286,6 @@ class MediaInfo(object):
         if self.display_height == 0:
             self.display_height = self.sample_height
 
-    def compute_format(self):
-        """Compute duration, size and retrieve filename
-        """
-        format_dict = self.ffprobe_dict["format"]
-
-        try:
-            # try getting video stream duration first
-            self.duration_seconds = float(self.video_stream["duration"])
-        except (KeyError, AttributeError):
-            # otherwise fallback to format duration
-            self.duration_seconds = float(format_dict["duration"])
-
-        self.duration = MediaInfo.pretty_duration(self.duration_seconds)
-
-        self.filename = os.path.basename(format_dict["filename"])
-
-        self.size_bytes = int(format_dict["size"])
-        self.size = self.human_readable_size(self.size_bytes)
-
     @staticmethod
     def pretty_to_seconds(
             pretty_duration):
