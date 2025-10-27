@@ -1243,7 +1243,7 @@ def timestamp_position_type(string):
         return getattr(TimestampPosition, string)
     except AttributeError:
         error = "Invalid timestamp position: %s. Valid positions are: %s" % (string, VALID_TIMESTAMP_POSITIONS)
-        raise argparse.ArgumentTypeError(error)
+        raise ArgumentTypeError(error)
 
 
 def interval_type(string):
