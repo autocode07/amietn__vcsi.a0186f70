@@ -1176,16 +1176,20 @@ def mxn_type(string):
     An exception will be thrown if the argument is not of the required form
     """
     try:
-        split = string.split("x")
-        assert (len(split) == 2)
-        m = int(split[0])
-        assert (m >= 0)
-        n = int(split[1])
-        assert (n >= 0)
-        return Grid(m, n)
-    except (IndexError, ValueError, AssertionError):
-        error = "Grid must be of the form mxn, where m is the number of columns and n is the number of rows."
-        raise argparse.ArgumentTypeError(error)
+        parts = string.split('x')
+        if len(parts) != 2:
+            raise ValueError("Must contain exactly one 'x'")
+        
+        x = int(parts[0])
+        y = int(parts[1])
+        
+        if x < 0 or y < 0:
+            raise ValueError("Grid dimensions must be non-negative")
+        
+        return Grid(x, y)
+    except (ValueError, IndexError) as e:
+        error = "Grid must be in format 'mxn' where m and n are non-negative integers, for example '4x5'"
+        raise ArgumentTypeError(error)
 
 
 def metadata_position_type(string):
