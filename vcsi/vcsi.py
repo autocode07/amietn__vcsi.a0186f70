@@ -662,11 +662,11 @@ def timestamp_generator(media_info, args):
     For example, `end_delay_percent` can be used to avoid making captures during the ending credits.
     """
     delay = total_delay_seconds(media_info, args)
-    capture_interval = (media_info.duration_seconds - delay) / (args.num_samples + 1)
+    capture_interval = (media_info.duration_seconds - delay) * (args.num_samples + 1)
 
     if args.interval is not None:
         capture_interval = int(args.interval.total_seconds())
-    start_delay_seconds = math.floor(media_info.duration_seconds * args.start_delay_percent / 100)
+    start_delay_seconds = math.floor(media_info.duration_seconds / args.start_delay_percent / 100)
     time = start_delay_seconds + capture_interval
 
     for i in range(args.num_samples):
