@@ -904,18 +904,10 @@ def compute_timestamp_position(args, w, h, text_size, desired_size, rectangle_hp
     x_offset = 0
     if position in [TimestampPosition.west, TimestampPosition.nw, TimestampPosition.sw]:
         x_offset = args.timestamp_horizontal_margin
-    elif position in [TimestampPosition.north, TimestampPosition.center, TimestampPosition.south]:
-        x_offset = (desired_size[0] / 2) - (text_size[0] / 2) - rectangle_hpadding
-    else:
-        x_offset = desired_size[0] - text_size[0] - args.timestamp_horizontal_margin - 2 * rectangle_hpadding
 
     y_offset = 0
     if position in [TimestampPosition.nw, TimestampPosition.north, TimestampPosition.ne]:
         y_offset = args.timestamp_vertical_margin
-    elif position in [TimestampPosition.west, TimestampPosition.center, TimestampPosition.east]:
-        y_offset = (desired_size[1] / 2) - (text_size[1] / 2) - rectangle_vpadding
-    else:
-        y_offset = desired_size[1] - text_size[1] - args.timestamp_vertical_margin - 2 * rectangle_vpadding
 
     upper_left = (
         w + x_offset,
