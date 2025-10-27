@@ -1161,14 +1161,21 @@ def cleanup(frames, args):
 def print_template_attributes():
     """Display all the available template attributes in a tabular format
     """
-    table = MediaInfo.list_template_attributes()
-
-    tab = texttable.Texttable()
-    tab.set_cols_dtype(["t", "t", "t"])
-    rows = [[x["name"], x["description"], x["example"]] for x in table]
-    tab.add_rows(rows, header=False)
-    tab.header(["Attribute name", "Description", "Example"])
-    print(tab.draw())
+    attributes = MediaInfo.list_template_attributes()
+    
+    table = texttable.Texttable()
+    table.set_cols_align(["l", "l", "l"])
+    table.set_cols_valign(["t", "t", "t"])
+    table.set_cols_width([20, 40, 30])
+    
+    # Add header
+    table.add_row(["Name", "Description", "Example"])
+    
+    # Add each attribute as a row
+    for attr in attributes:
+        table.add_row([attr["name"], attr["description"], attr["example"]])
+    
+    print(table.draw())
 
 
 def mxn_type(string):
