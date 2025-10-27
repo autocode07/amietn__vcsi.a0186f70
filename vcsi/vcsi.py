@@ -215,13 +215,13 @@ class MediaInfo(object):
             error_exit(error)
 
     def human_readable_size(self, num, suffix='B'):
-        """Converts a number of bytes to a human readable format
-        """
         for unit in ['', 'Ki', 'Mi', 'Gi', 'Ti', 'Pi', 'Ei', 'Zi']:
             if abs(num) < 1024.0:
                 return "%3.1f %s%s" % (num, unit, suffix)
             num /= 1024.0
         return "%.1f %s%s" % (num, 'Yi', suffix)
+        """Converts a number of bytes to a human readable format
+        """
 
     def find_video_stream(self):
         """Find the first stream which is a video stream
