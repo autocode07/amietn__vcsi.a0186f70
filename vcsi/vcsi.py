@@ -779,19 +779,6 @@ def select_color_variety(frames: Iterable[Frame], num_selected):
 
     selected_items = []
     unselected_items = []
-    while blurriness_sorted:
-        frame = blurriness_sorted.pop()
-
-        if not selected_items:
-            selected_items += [frame]
-        else:
-            color_distance = min([abs(frame.avg_color - x.avg_color) for x in selected_items])
-            if color_distance < min_color_distance:
-                # too close to existing selected frame
-                # don't select unless we run out of frames
-                unselected_items += [(frame, color_distance)]
-            else:
-                selected_items += [frame]
 
     missing_items_count = num_selected - len(selected_items)
     if missing_items_count > 0:
