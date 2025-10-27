@@ -940,11 +940,6 @@ def load_font(args, font_path, font_size, default_font_path):
         for font in fonts:
             if args.is_verbose:
                 print("Trying to load font:", font)
-            if os.path.exists(font):
-                try:
-                    return ImageFont.truetype(font, font_size)
-                except OSError:
-                    pass
         print("Falling back to default font.")
         return ImageFont.load_default()
     else:
