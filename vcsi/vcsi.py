@@ -175,7 +175,7 @@ class Config:
             cls.fallback_fonts = comma_separated_string_type(fallback_fonts)
 
 
-class MediaInfo(object):
+class MediaInfo():
     """Collect information about a video file
     """
 
