@@ -54,12 +54,19 @@ class Frame(namedtuple('Frame', ['filename', 'blurriness', 'timestamp', 'avg_col
 
 
 class Color(namedtuple('Color', ['r', 'g', 'b', 'a'])):
+
     def to_hex(self, component):
-        h = hex(component).replace("0x", "").upper()
-        return h if len(h) == 2 else "0" + h
+        """Convert a color component to 2-digit hexadecimal string"""
+        return "{:02x}".format(component)
 
     def __str__(self):
-        return "".join([self.to_hex(x) for x in [self.r, self.g, self.b, self.a]])
+        """Return the color as a hexadecimal string"""
+        return "{}{}{}{}".format(
+            self.to_hex(self.r),
+            self.to_hex(self.g), 
+            self.to_hex(self.b),
+            self.to_hex(self.a)
+        )
 
 
 TimestampPosition = Enum('TimestampPosition', "north south east west ne nw se sw center")
