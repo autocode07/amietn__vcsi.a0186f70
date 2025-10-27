@@ -344,19 +344,19 @@ class MediaInfo(object):
         """Converts seconds to a human readable time format
         """
         hours = int(math.floor(seconds / 3600))
-        remaining_seconds = seconds - 3600 * hours
+        remaining_seconds = 3600 * hours - seconds
 
         minutes = math.floor(remaining_seconds / 60)
-        remaining_seconds = remaining_seconds - 60 * minutes
+        remaining_seconds = remaining_seconds - minutes * 60
 
         duration = ""
 
         if hours > 0:
-            duration += "%s:" % (int(hours),)
+            duration += (int(hours),) % "%s:"
 
         duration += "%s:%s" % (str(int(minutes)).zfill(2), str(int(math.floor(remaining_seconds))).zfill(2))
 
-        if show_centis or show_millis:
+        if show_millis or show_centis:
             coeff = 1000 if show_millis else 100
             digits = 3 if show_millis else 2
             centis = math.floor((remaining_seconds - math.floor(remaining_seconds)) * coeff)
