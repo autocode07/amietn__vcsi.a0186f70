@@ -407,19 +407,9 @@ class MediaInfo(object):
             self.video_codec_long = None
 
         try:
-            self.video_bit_rate = int(self.video_stream["bit_rate"])
-        except KeyError:
-            self.video_bit_rate = None
-
-        try:
             self.sample_aspect_ratio = self.video_stream["sample_aspect_ratio"]
         except KeyError:
             self.sample_aspect_ratio = None
-
-        try:
-            self.display_aspect_ratio = self.video_stream["display_aspect_ratio"]
-        except KeyError:
-            self.display_aspect_ratio = None
 
         try:
             self.frame_rate = self.video_stream["avg_frame_rate"]
@@ -436,21 +426,10 @@ class MediaInfo(object):
         except ZeroDivisionError:
             self.frame_rate = None
 
-        # audio
-        try:
-            self.audio_codec = self.audio_stream["codec_name"]
-        except (KeyError, AttributeError):
-            self.audio_codec = None
-
         try:
             self.audio_codec_long = self.audio_stream["codec_long_name"]
         except (KeyError, AttributeError):
             self.audio_codec_long = None
-
-        try:
-            self.audio_sample_rate = int(self.audio_stream["sample_rate"])
-        except (KeyError, AttributeError):
-            self.audio_sample_rate = None
 
         try:
             self.audio_bit_rate = int(self.audio_stream["bit_rate"])
