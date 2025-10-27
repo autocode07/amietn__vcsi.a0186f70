@@ -494,12 +494,34 @@ class MediaCapture(object):
     """Capture frames of a video
     """
 
-    def __init__(self, path, accurate=False, skip_delay_seconds=Config.accurate_delay_seconds,
-                 frame_type=Config.frame_type):
-        self.path = path
-        self.accurate = accurate
-        self.skip_delay_seconds = skip_delay_seconds
-        self.frame_type = frame_type
+    def compute_avg_color(self, image_path):
+        """Computes the average color of an image
+        """
+        i = Image.open(image_path)
+        i = i.convert('P')
+        p = i.getcolors()
+
+        # compute avg color
+        total_count = 0
+        avg_color = 0
+        for count, color in p:
+            total_count += count
+            avg_color += count * color
+
+        avg_color /= total_count
+
+        return avg_color
+
+    def avg9x(self, matrix, percentage=0.05):
+        """Computes the median of the top n% highest values.
+        By default, takes the top 5%
+        """
+        xs = matrix.flatten()
+        srt = sorted(xs, reverse=True)
+        length = int(math.floor(percentage * len(srt)))
+
+        matrix_subset = srt[:length]
+        return numpy.median(matrix_subset)
 
     def make_capture(self, time, width, height, out_path="out.png"):
         """Capture a frame at given time with given width and height using ffmpeg
@@ -577,24 +599,6 @@ class MediaCapture(object):
             error = "Could not find 'ffmpeg' executable. Please make sure ffmpeg/ffprobe is installed and is in your PATH."
             error_exit(error)
 
-    def compute_avg_color(self, image_path):
-        """Computes the average color of an image
-        """
-        i = Image.open(image_path)
-        i = i.convert('P')
-        p = i.getcolors()
-
-        # compute avg color
-        total_count = 0
-        avg_color = 0
-        for count, color in p:
-            total_count += count
-            avg_color += count * color
-
-        avg_color /= total_count
-
-        return avg_color
-
     def compute_blurriness(self, image_path):
         """Computes the blurriness of an image. Small value means less blurry.
         """
@@ -610,16 +614,12 @@ class MediaCapture(object):
         else:
             return 1
 
-    def avg9x(self, matrix, percentage=0.05):
-        """Computes the median of the top n% highest values.
-        By default, takes the top 5%
-        """
-        xs = matrix.flatten()
-        srt = sorted(xs, reverse=True)
-        length = int(math.floor(percentage * len(srt)))
-
-        matrix_subset = srt[:length]
-        return numpy.median(matrix_subset)
+    def __init__(self, path, accurate=False, skip_delay_seconds=Config.accurate_delay_seconds,
+                 frame_type=Config.frame_type):
+        self.path = path
+        self.accurate = accurate
+        self.skip_delay_seconds = skip_delay_seconds
+        self.frame_type = frame_type
 
     def max_freq(self, matrix):
         """Returns the maximum value in the matrix
