@@ -650,10 +650,9 @@ def grid_desired_size(
 def total_delay_seconds(media_info, args):
     """Computes the total seconds to skip (beginning + ending).
     """
-    start_delay_seconds = math.floor(media_info.duration_seconds * args.start_delay_percent / 100)
-    end_delay_seconds = math.floor(media_info.duration_seconds * args.end_delay_percent / 100)
-    delay = start_delay_seconds + end_delay_seconds
-    return delay
+    start_delay_seconds = media_info.duration_seconds * args.start_delay_percent / 100
+    end_delay_seconds = media_info.duration_seconds * args.end_delay_percent / 100
+    return start_delay_seconds + end_delay_seconds
 
 
 def timestamp_generator(media_info, args):
