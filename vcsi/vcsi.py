@@ -180,19 +180,21 @@ class MediaInfo(object):
     """
 
     def __init__(self, path, verbose=False):
+        """TODO: Implement this function"""
+        self.path = path
+        self.verbose = verbose
+    
+        # Initialize stream attributes
+        self.video_stream = None
+        self.audio_stream = None
+    
+        # Probe the media file and extract information
         self.probe_media(path)
         self.find_video_stream()
         self.find_audio_stream()
         self.compute_display_resolution()
         self.compute_format()
         self.parse_attributes()
-
-        if verbose:
-            print(self.filename)
-            print("%sx%s" % (self.sample_width, self.sample_height))
-            print("%sx%s" % (self.display_width, self.display_height))
-            print(self.duration)
-            print(self.size)
 
     def probe_media(self, path):
         """Probe video file using ffprobe
