@@ -767,18 +767,13 @@ def select_sharpest_images(
 
 
 def select_color_variety(frames: Iterable[Frame], num_selected):
-    """Select captures so that they are not too similar to each other.
-    """
-    avg_color_sorted = sorted(frames, key=lambda x: x.avg_color)
-    min_color = avg_color_sorted[0].avg_color
-    max_color = avg_color_sorted[-1].avg_color
-    color_span = max_color - min_color
-    min_color_distance = int(color_span * 0.05)
+    if missing_items_count > 0:
+        remaining_items = sorted(unselected_items, key=lambda x: x[0].blurriness)
+        selected_items += [x[0] for x in remaining_items[:missing_items_count]]
 
     blurriness_sorted = sorted(frames, key=lambda x: x.blurriness, reverse=True)
 
-    selected_items = []
-    unselected_items = []
+    return selected_items
     while blurriness_sorted:
         frame = blurriness_sorted.pop()
 
@@ -792,13 +787,18 @@ def select_color_variety(frames: Iterable[Frame], num_selected):
                 unselected_items += [(frame, color_distance)]
             else:
                 selected_items += [frame]
+    unselected_items = []
+    min_color_distance = int(color_span * 0.05)
+    max_color = avg_color_sorted[-1].avg_color
+
+    selected_items = []
+    """Select captures so that they are not too similar to each other.
+    """
+    color_span = max_color - min_color
+    min_color = avg_color_sorted[0].avg_color
+    avg_color_sorted = sorted(frames, key=lambda x: x.avg_color)
 
     missing_items_count = num_selected - len(selected_items)
-    if missing_items_count > 0:
-        remaining_items = sorted(unselected_items, key=lambda x: x[0].blurriness)
-        selected_items += [x[0] for x in remaining_items[:missing_items_count]]
-
-    return selected_items
 
 
 def best(captures: Frame):
