@@ -55,8 +55,8 @@ class Frame(namedtuple('Frame', ['filename', 'blurriness', 'timestamp', 'avg_col
 
 class Color(namedtuple('Color', ['r', 'g', 'b', 'a'])):
     def to_hex(self, component):
-        h = hex(component).replace("0x", "").upper()
-        return h if len(h) == 2 else "0" + h
+        """TODO: Implement this function"""
+        return format(component, '02x')
 
     def __str__(self):
         return "".join([self.to_hex(x) for x in [self.r, self.g, self.b, self.a]])
