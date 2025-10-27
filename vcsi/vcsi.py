@@ -1207,15 +1207,41 @@ def hex_color_type(string):
     For example 'AABBCC' (RGB) or 'AABBCCFF' (RGBA). An exception will be raised if the argument
     is not of that form.
     """
-    try:
-        components = tuple(bytearray.fromhex(string))
-        if len(components) == 3:
-            components += (255,)
-        c = Color(*components)
-        return c
-    except:
-        error = "Color must be an hexadecimal number, for example 'AABBCC'"
-        raise argparse.ArgumentTypeError(error)
+    # Remove any leading '#' if present
+    if string.startswith('#'):
+        string = string[1:]
+    
+    # Check if string contains only valid hex characters
+    if not all(c in '0123456789ABCDEFabcdef' for c in string):
+        error = "Color must be a hexadecimal value containing only characters 0-9, A-F"
+        raise ArgumentTypeError(error)
+    
+    # Check length - must be 6 (RGB) or 8 (RGBA) characters
+    if len(string) == 6:
+        # RGB format - add full alpha
+        try:
+            r = int(string[0:2], 16)
+            g = int(string[2:4], 16) 
+            b = int(string[4:6], 16)
+            a = 255  # Full opacity
+            return Color(r, g, b, a)
+        except ValueError:
+            error = "Invalid hexadecimal color format. Expected format: RRGGBB"
+            raise ArgumentTypeError(error)
+    elif len(string) == 8:
+        # RGBA format
+        try:
+            r = int(string[0:2], 16)
+            g = int(string[2:4], 16)
+            b = int(string[4:6], 16)
+            a = int(string[6:8], 16)
+            return Color(r, g, b, a)
+        except ValueError:
+            error = "Invalid hexadecimal color format. Expected format: RRGGBBAA"
+            raise ArgumentTypeError(error)
+    else:
+        error = "Color must be 6 characters (RGB) or 8 characters (RGBA). For example 'AABBCC' or 'AABBCCFF'"
+        raise ArgumentTypeError(error)
 
 
 def manual_timestamps(string):
