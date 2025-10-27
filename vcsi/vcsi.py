@@ -934,8 +934,6 @@ def load_font(args, font_path, font_size, default_font_path):
     """Loads given font and defaults to fallback fonts if that fails."""
     if args.is_verbose:
         print("Loading font...")
-
-    fonts = [font_path] + FALLBACK_FONTS
     if font_path == default_font_path:
         for font in fonts:
             if args.is_verbose:
