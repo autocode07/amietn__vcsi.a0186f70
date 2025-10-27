@@ -490,7 +490,7 @@ class MediaInfo(object):
         return table
 
 
-class MediaCapture(object):
+class MediaCapture():
     """Capture frames of a video
     """
 
